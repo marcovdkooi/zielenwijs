@@ -1,0 +1,356 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  --heading-color: #687044;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --heading-color: #687044;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --heading-color: #c7ce9d;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #f2ece4;
+  color: CanvasText;
+}
+
+body.logo-page {
+  display: flex;
+  flex-direction: column;
+}
+
+body.logo-page main {
+  display: grid;
+  width: 100%;
+  max-width: none;
+  flex: 1;
+  margin: 0;
+  place-items: center;
+}
+
+.logo-page-mark {
+  display: block;
+  width: min(42vw, 24rem);
+  aspect-ratio: 1245 / 1080;
+  background-color: #c66b4e;
+  -webkit-mask: url("images/zielenwijs-logo.svg") center / contain no-repeat;
+  mask: url("images/zielenwijs-logo.svg") center / contain no-repeat;
+}
+
+:root[data-theme="dark"] body {
+  background: Canvas;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body {
+    background: Canvas;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: var(--heading-color);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --heading-color: #c7ce9d;
+  }
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  height: 4.5rem;
+  padding: 1rem max(2rem, calc((100% - 42rem) / 2));
+  background: #c66b4e;
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  max-width: 42rem;
+  margin: 0 auto;
+  gap: 1.5rem;
+}
+
+.site-header a {
+  color: #fffaf5;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.primary-navigation {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.primary-navigation a {
+  padding: 0.3rem 0.4rem;
+  border-radius: 0.35rem;
+  transition: background-color 150ms ease;
+}
+
+.primary-navigation a:hover {
+  background-color: #ae5b42;
+}
+
+.site-header .nav-brand {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  display: grid;
+  width: 3.6rem;
+  height: 3.6rem;
+  place-items: center;
+  transform: translateY(-50%);
+}
+
+.nav-logo {
+  display: block;
+  width: 3.6rem;
+  height: 3.6rem;
+  background-color: currentColor;
+  -webkit-mask: url("images/zielenwijs-logo.svg") center / contain no-repeat;
+  mask: url("images/zielenwijs-logo.svg") center / contain no-repeat;
+}
+
+main {
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+section {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 4.5rem);
+  min-height: calc(100svh - 4.5rem);
+  padding-top: 2rem;
+  scroll-margin-top: 4.5rem;
+  scroll-snap-align: start;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);
+  align-items: center;
+  gap: 2rem;
+}
+
+.about-portrait {
+  display: block;
+  width: 100%;
+  max-height: 48svh;
+  aspect-ratio: 4 / 5;
+  border-radius: 0.5rem;
+  object-fit: cover;
+  object-position: center;
+}
+
+section#about::after,
+section#diensten::after {
+  content: "";
+  display: block;
+  flex: 0 0 3rem;
+  width: 3rem;
+  height: 3rem;
+  align-self: center;
+  margin-top: auto;
+  margin-bottom: 1.5rem;
+  background-color: #c66b4e;
+  -webkit-mask: url("images/zielenwijs-logo.svg") center / contain no-repeat;
+  mask: url("images/zielenwijs-logo.svg") center / contain no-repeat;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  border-radius: 0.6rem;
+  background: #c66b4e;
+  color: #fffaf5;
+}
+
+.service-card h3 {
+  margin-top: 0;
+}
+
+.service-price {
+  margin-top: auto;
+  padding-top: 1rem;
+  color: inherit;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.contact-details p {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+}
+
+.contact-details a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.contact-details a:hover,
+.contact-details a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.contact-icon {
+  width: 1.5rem;
+  color: #c66b4e;
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.site-footer {
+  padding: 1rem 2rem;
+  text-align: center;
+  color: color-mix(in srgb, CanvasText 50%, transparent);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
+
+a#theme-toggle {
+  margin-left: auto;
+}
+
+a#theme-toggle {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #fffaf5;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+a#theme-toggle span {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+a#theme-toggle:focus-visible {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 48rem) {
+  main {
+    box-sizing: border-box;
+    padding-inline: 1.25rem;
+  }
+
+  .site-header {
+    padding: 1rem 1rem 1rem 4.5rem;
+  }
+
+  .site-header nav {
+    justify-content: flex-end;
+    gap: 0.75rem;
+  }
+
+  .primary-navigation {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem 1rem;
+    background: #c66b4e;
+  }
+
+  .primary-navigation.is-open {
+    display: flex;
+  }
+
+  .primary-navigation a {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .menu-toggle {
+    display: flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.55rem;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: #fffaf5;
+  }
+
+  .menu-toggle:focus-visible {
+    outline: 2px solid #fffaf5;
+    outline-offset: 2px;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+  }
+
+  .about-portrait {
+    width: min(100%, 16rem);
+    max-height: 36svh;
+    justify-self: center;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
