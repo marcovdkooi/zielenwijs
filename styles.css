@@ -2,6 +2,9 @@
   color-scheme: light dark;
   font-family: system-ui, sans-serif;
   --heading-color: #687044;
+  --about-background: #eee6db;
+  --services-background: #e6dbcd;
+  --contact-background: #ede3d8;
 }
 
 :root[data-theme="light"] {
@@ -12,6 +15,9 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --heading-color: #c7ce9d;
+  --about-background: #1b1714;
+  --services-background: #13110f;
+  --contact-background: #191613;
 }
 
 body {
@@ -133,8 +139,7 @@ h6 {
 }
 
 main {
-  max-width: 42rem;
-  margin: 0 auto;
+  width: 100%;
 }
 
 section {
@@ -144,8 +149,29 @@ section {
   min-height: calc(100vh - 4.5rem);
   min-height: calc(100svh - 4.5rem);
   padding-top: 2rem;
+  padding-inline: max(1.25rem, calc((100% - 42rem) / 2));
   scroll-margin-top: 4.5rem;
   scroll-snap-align: start;
+}
+
+section#about {
+  background-color: var(--about-background);
+}
+
+section#diensten {
+  background-color: var(--services-background);
+}
+
+section#contact {
+  background-color: var(--contact-background);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --about-background: #1b1714;
+    --services-background: #13110f;
+    --contact-background: #191613;
+  }
 }
 
 .about-content {
@@ -165,8 +191,7 @@ section {
   object-position: center;
 }
 
-section#about::after,
-section#diensten::after {
+main section::after {
   content: "";
   display: block;
   flex: 0 0 3rem;
@@ -279,12 +304,7 @@ a#theme-toggle:focus-visible {
   display: none;
 }
 
-@media (max-width: 48rem) {
-  main {
-    box-sizing: border-box;
-    padding-inline: 1.25rem;
-  }
-
+@media (max-width: 54rem) {
   .site-header {
     padding: 1rem 1rem 1rem 4.5rem;
   }
@@ -339,7 +359,9 @@ a#theme-toggle:focus-visible {
     outline: 2px solid #fffaf5;
     outline-offset: 2px;
   }
+}
 
+@media (max-width: 48rem) {
   .about-content {
     grid-template-columns: 1fr;
   }
