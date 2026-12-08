@@ -2,6 +2,10 @@
   color-scheme: light dark;
   font-family: system-ui, sans-serif;
   --heading-color: #687044;
+  --accent-color: #c66b4e;
+  --accent-hover: #ae5b42;
+  --page-background: #f2ece4;
+  --text-color: #3d342d;
   --about-background: #eee6db;
   --services-background: #e6dbcd;
   --contact-background: #ede3d8;
@@ -15,6 +19,8 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --heading-color: #c7ce9d;
+  --page-background: #171411;
+  --text-color: #f2ece4;
   --about-background: #1b1714;
   --services-background: #13110f;
   --contact-background: #191613;
@@ -23,8 +29,8 @@
 body {
   min-height: 100vh;
   margin: 0;
-  background: #f2ece4;
-  color: CanvasText;
+  background: var(--page-background);
+  color: var(--text-color);
 }
 
 body.logo-page {
@@ -45,18 +51,23 @@ body.logo-page main {
   display: block;
   width: min(42vw, 24rem);
   aspect-ratio: 1245 / 1080;
-  background-color: #c66b4e;
+  background-color: var(--accent-color);
   -webkit-mask: url("images/zielenwijs-logo.svg") center / contain no-repeat;
   mask: url("images/zielenwijs-logo.svg") center / contain no-repeat;
 }
 
 :root[data-theme="dark"] body {
-  background: Canvas;
+  background: var(--page-background);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) body {
-    background: Canvas;
+    background: var(--page-background);
+  }
+
+  :root:not([data-theme="light"]) {
+    --page-background: #171411;
+    --text-color: #f2ece4;
   }
 }
 
@@ -83,7 +94,11 @@ h6 {
   box-sizing: border-box;
   height: 4.5rem;
   padding: 1rem max(2rem, calc((100% - 42rem) / 2));
-  background: #c66b4e;
+  background: color-mix(in srgb, var(--page-background) 64%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, #fffaf5 28%, transparent);
+  box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--text-color) 8%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  backdrop-filter: blur(20px) saturate(165%);
 }
 
 .site-header nav {
@@ -95,7 +110,7 @@ h6 {
 }
 
 .site-header a {
-  color: #fffaf5;
+  color: var(--accent-color);
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1.25rem;
   font-weight: 500;
@@ -115,7 +130,8 @@ h6 {
 }
 
 .primary-navigation a:hover {
-  background-color: #ae5b42;
+  background-color: var(--accent-hover);
+  color: #fffaf5;
 }
 
 .site-header .nav-brand {
@@ -154,7 +170,26 @@ section {
   scroll-snap-align: start;
 }
 
+main section p {
+  line-height: 1.5;
+}
+
 section#about {
+  background-color: var(--about-background);
+  background-image:
+    linear-gradient(rgba(20, 14, 10, 0.36), rgba(20, 14, 10, 0.36)),
+    url("images/cover.jpg");
+  background-position: center, center;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+}
+
+section#about h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1;
+}
+
+section#about-me {
   background-color: var(--about-background);
 }
 
@@ -175,10 +210,36 @@ section#contact {
 }
 
 .about-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.about-me-content {
   display: grid;
+  flex: 1;
   grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);
   align-items: center;
   gap: 2rem;
+}
+
+.section-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-copy {
+  margin-top: auto;
+  margin-bottom: 2rem;
+  padding: 0;
+  background: transparent;
+  color: #fffaf5;
+}
+
+.about-copy h1 {
+  color: inherit;
 }
 
 .about-portrait {
@@ -200,7 +261,7 @@ main section::after {
   align-self: center;
   margin-top: auto;
   margin-bottom: 1.5rem;
-  background-color: #c66b4e;
+  background-color: var(--accent-color);
   -webkit-mask: url("images/zielenwijs-logo.svg") center / contain no-repeat;
   mask: url("images/zielenwijs-logo.svg") center / contain no-repeat;
 }
@@ -216,12 +277,13 @@ main section::after {
   flex-direction: column;
   padding: 1.25rem;
   border-radius: 0.6rem;
-  background: #c66b4e;
+  background: var(--accent-color);
   color: #fffaf5;
 }
 
 .service-card h3 {
   margin-top: 0;
+  color: #fffaf5;
 }
 
 .service-price {
@@ -252,7 +314,7 @@ main section::after {
 
 .contact-icon {
   width: 1.5rem;
-  color: #c66b4e;
+  color: var(--accent-color);
   font-size: 1.25rem;
   text-align: center;
 }
@@ -260,7 +322,7 @@ main section::after {
 .site-footer {
   padding: 1rem 2rem;
   text-align: center;
-  color: color-mix(in srgb, CanvasText 50%, transparent);
+  color: color-mix(in srgb, var(--text-color) 50%, transparent);
 }
 
 .site-footer p {
@@ -284,7 +346,7 @@ a#theme-toggle {
   place-items: center;
   border: 0;
   background: transparent;
-  color: #fffaf5;
+  color: var(--accent-color);
   font: inherit;
   cursor: pointer;
   text-decoration: none;
@@ -324,7 +386,11 @@ a#theme-toggle:focus-visible {
     flex-direction: column;
     gap: 0.25rem;
     padding: 0.75rem 1rem;
-    background: #c66b4e;
+    background: color-mix(in srgb, var(--page-background) 64%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, #fffaf5 28%, transparent);
+    box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--text-color) 8%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(165%);
+    backdrop-filter: blur(20px) saturate(165%);
   }
 
   .primary-navigation.is-open {
@@ -352,7 +418,7 @@ a#theme-toggle:focus-visible {
     width: 100%;
     height: 2px;
     border-radius: 2px;
-    background: #fffaf5;
+    background: var(--accent-color);
   }
 
   .menu-toggle:focus-visible {
@@ -362,7 +428,7 @@ a#theme-toggle:focus-visible {
 }
 
 @media (max-width: 48rem) {
-  .about-content {
+  .about-me-content {
     grid-template-columns: 1fr;
   }
 

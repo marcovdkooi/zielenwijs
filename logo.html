@@ -21,7 +21,7 @@
         margin: 0;
         flex-direction: column;
         background: #f2ece4;
-        color: CanvasText;
+        color: #3d342d;
       }
 
       main {
@@ -39,7 +39,7 @@
 
       footer {
         padding: 1rem 2rem;
-        color: color-mix(in srgb, CanvasText 50%, transparent);
+        color: color-mix(in srgb, #3d342d 50%, transparent);
         text-align: center;
       }
 
@@ -49,7 +49,12 @@
 
       @media (prefers-color-scheme: dark) {
         body {
-          background: Canvas;
+          background: #171411;
+          color: #f2ece4;
+        }
+
+        footer {
+          color: color-mix(in srgb, #f2ece4 50%, transparent);
         }
       }
     </style>
