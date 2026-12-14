@@ -9,6 +9,8 @@
   --about-background: #eee6db;
   --services-background: #e6dbcd;
   --contact-background: #ede3d8;
+  --soft-panel: #d7b8ab;
+  --service-surface: #f2ece4;
 }
 
 :root[data-theme="light"] {
@@ -24,6 +26,8 @@
   --about-background: #1b1714;
   --services-background: #13110f;
   --contact-background: #191613;
+  --soft-panel: #2b211d;
+  --service-surface: #211b17;
 }
 
 body {
@@ -68,6 +72,8 @@ body.logo-page main {
   :root:not([data-theme="light"]) {
     --page-background: #171411;
     --text-color: #f2ece4;
+    --soft-panel: #2b211d;
+    --service-surface: #211b17;
   }
 }
 
@@ -90,7 +96,7 @@ h6 {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 1;
+  z-index: 1000;
   box-sizing: border-box;
   height: 4.5rem;
   padding: 1rem max(2rem, calc((100% - 42rem) / 2));
@@ -125,7 +131,7 @@ h6 {
 
 .primary-navigation a {
   padding: 0.3rem 0.4rem;
-  border-radius: 0.35rem;
+  border-radius: 999px;
   transition: background-color 150ms ease;
 }
 
@@ -175,13 +181,7 @@ main section p {
 }
 
 section#about {
-  background-color: var(--about-background);
-  background-image:
-    linear-gradient(rgba(20, 14, 10, 0.36), rgba(20, 14, 10, 0.36)),
-    url("images/cover.jpg");
-  background-position: center, center;
-  background-size: cover, cover;
-  background-repeat: no-repeat, no-repeat;
+  background-color: var(--page-background);
 }
 
 section#about h1 {
@@ -223,6 +223,131 @@ section#contact {
   gap: 2rem;
 }
 
+.hero-section {
+  min-height: calc(100svh - 4.5rem);
+  padding: 2rem clamp(1.25rem, 7vw, 7rem) 1rem;
+}
+
+.hero-layout {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  max-width: none;
+  min-height: clamp(34rem, 70svh, 48rem);
+  margin: 0;
+  transform: translateX(-50%);
+}
+
+.hero-photo {
+  position: absolute;
+  display: block;
+  object-fit: cover;
+}
+
+.hero-photo-primary {
+  top: 0;
+  left: 0;
+  width: 58%;
+  height: 82%;
+}
+
+.hero-photo-secondary {
+  right: 0;
+  bottom: 0;
+  width: 39%;
+  height: 68%;
+  object-position: center 35%;
+}
+
+.hero-card {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: min(30rem, 58%);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 96px;
+  transform: translate(-50%, -50%);
+  background: var(--soft-panel);
+  color: var(--text-color);
+  text-align: center;
+}
+
+.hero-card h1 {
+  margin: 0.4rem 0 1rem;
+  color: var(--text-color);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 0.98;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hero-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: var(--accent-color);
+  color: #fffaf5;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 150ms ease;
+}
+
+.hero-link:hover {
+  background: var(--accent-hover);
+}
+
+.welcome-section {
+  padding-top: 3rem;
+  border-radius: 96px;
+  padding-bottom: 1rem;
+  background: var(--page-background);
+}
+
+.welcome-copy {
+  box-sizing: border-box;
+  width: min(100%, 42rem);
+  margin: auto;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 96px;
+  background: var(--about-background);
+  padding-bottom: 2rem;
+  text-align: center;
+}
+
+.welcome-copy h2 {
+  margin: 0 auto 1rem;
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  line-height: 1;
+}
+
+.welcome-copy p:last-child {
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+.about-me-intro {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 96px;
+  background: var(--soft-panel);
+  color: var(--text-color);
+}
+
+.about-me-intro h2 {
+  margin-top: 0;
+  color: var(--text-color);
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+}
+
 .section-content {
   display: flex;
   flex: 1;
@@ -247,7 +372,7 @@ section#contact {
   width: 100%;
   max-height: 48svh;
   aspect-ratio: 4 / 5;
-  border-radius: 0.5rem;
+  border-radius: 96px;
   object-fit: cover;
   object-position: center;
 }
@@ -272,11 +397,62 @@ main section::after {
   gap: 1rem;
 }
 
+.services-section {
+  background-color: var(--services-background);
+  background-image:
+    linear-gradient(rgba(25, 18, 14, 0.58), rgba(25, 18, 14, 0.58)),
+    url("images/cover.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.services-section .section-content {
+  width: 100%;
+  max-width: 74rem;
+  margin-inline: auto;
+}
+
+.services-section .section-content > .eyebrow,
+.services-section .section-content > h2,
+.services-section .section-content > p {
+  color: #fffaf5;
+  text-align: center;
+}
+
+.services-section .section-content > h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1;
+}
+
+.services-grid {
+  margin-top: 1.5rem;
+}
+
+.services-section .service-card {
+  min-height: 17rem;
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  background: var(--service-surface);
+  color: var(--text-color);
+}
+
+.services-section .service-card h3 {
+  color: var(--heading-color);
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.services-section .service-price {
+  color: var(--accent-color);
+}
+
 .service-card {
   display: flex;
   flex-direction: column;
   padding: 1.25rem;
-  border-radius: 0.6rem;
+  border-radius: 1.5rem;
   background: var(--accent-color);
   color: #fffaf5;
 }
@@ -428,6 +604,43 @@ a#theme-toggle:focus-visible {
 }
 
 @media (max-width: 48rem) {
+  .hero-section {
+    min-height: auto;
+    padding: 1rem 1rem 0;
+  }
+
+  .hero-layout {
+    width: 100%;
+    min-height: 35rem;
+    min-height: 75svh;
+  }
+
+  .hero-photo-primary {
+    width: 100%;
+    height: 72%;
+  }
+
+  .hero-photo-secondary {
+    display: none;
+  }
+
+  .hero-card {
+    top: auto;
+    bottom: 1.5rem;
+    left: 50%;
+    width: min(88%, 28rem);
+    padding: 1.5rem;
+    transform: translateX(-50%);
+  }
+
+  .hero-card h1 {
+    font-size: clamp(2.4rem, 10vw, 3.5rem);
+  }
+
+  .welcome-section {
+    padding-inline: 1.25rem;
+  }
+
   .about-me-content {
     grid-template-columns: 1fr;
   }
@@ -440,5 +653,9 @@ a#theme-toggle:focus-visible {
 
   .services-grid {
     grid-template-columns: 1fr;
+  }
+
+  .services-section .service-card {
+    min-height: 0;
   }
 }
