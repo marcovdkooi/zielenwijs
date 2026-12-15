@@ -49,3 +49,49 @@ if (menuToggle && primaryNavigation) {
     }
   });
 }
+
+const quoteSlider = document.querySelector('#ervaringen');
+
+if (quoteSlider) {
+  const slides = [...quoteSlider.querySelectorAll('[aria-live="polite"]')];
+  const previous = quoteSlider.querySelector('[data-quote-prev]');
+  const next = quoteSlider.querySelector('[data-quote-next]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let activeSlide = 0;
+  let timer;
+
+  function showSlide(index, direction = 1) {
+    activeSlide = (index + slides.length) % slides.length;
+    quoteSlider.dataset.direction = direction < 0 ? 'previous' : 'next';
+    slides.forEach((slide, slideIndex) => {
+      slide.setAttribute('aria-hidden', String(slideIndex !== activeSlide));
+    });
+  }
+
+  function stopAutoplay() {
+    window.clearInterval(timer);
+    timer = undefined;
+  }
+
+  function startAutoplay() {
+    if (!reducedMotion.matches && !timer && !quoteSlider.matches(':hover') && !quoteSlider.contains(document.activeElement)) {
+      timer = window.setInterval(() => showSlide(activeSlide + 1, 1), 6000);
+    }
+  }
+
+  previous.addEventListener('click', () => showSlide(activeSlide - 1, -1));
+  next.addEventListener('click', () => showSlide(activeSlide + 1, 1));
+  quoteSlider.addEventListener('pointerenter', stopAutoplay);
+  quoteSlider.addEventListener('pointerleave', startAutoplay);
+  quoteSlider.addEventListener('focusin', stopAutoplay);
+  quoteSlider.addEventListener('focusout', (event) => {
+    if (!quoteSlider.contains(event.relatedTarget)) startAutoplay();
+  });
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) stopAutoplay();
+    else startAutoplay();
+  });
+
+  showSlide(0);
+  startAutoplay();
+}
