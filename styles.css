@@ -9,6 +9,7 @@
   --terracotta: #b98570;
   --rose: #cfb1a4;
   --olive: #99927e;
+  --services-background: #e4d9ce;
   --serif: "Cormorant Garamond", Georgia, serif;
 }
 
@@ -234,7 +235,7 @@ h2 em {
 #welkom::after {
   content: "";
   display: block;
-  width: 3.15rem;
+  width: 4.725rem;
   aspect-ratio: 1245 / 1080;
   margin: 2.4rem auto 0;
   background-color: var(--terracotta);
@@ -307,7 +308,7 @@ h2 em {
 
 .services {
   padding: 7rem 7vw 8rem;
-  background: #e4d9ce;
+  background: var(--services-background);
 }
 
 .services-heading {
@@ -340,7 +341,7 @@ h2 em {
   background: var(--paper);
 }
 
-.services-grid article:nth-child(2) {
+.services-grid article.featured {
   background: var(--terracotta);
   color: #fffaf5;
 }
@@ -350,7 +351,7 @@ h2 em {
   font: 1.1rem var(--serif);
 }
 
-.services-grid article:nth-child(2) > span:first-child {
+.services-grid article.featured > span:first-child {
   color: #f0d7cb;
 }
 
@@ -367,7 +368,7 @@ h2 em {
   line-height: 1.7;
 }
 
-.services-grid article:nth-child(2) > p:first-of-type {
+.services-grid article.featured > p:first-of-type {
   color: #f4e3db;
 }
 
@@ -422,7 +423,7 @@ h2 em {
   line-height: 1.7;
 }
 
-.services-grid article:nth-child(2) details p {
+.services-grid article.featured details p {
   color: #f4e3db;
 }
 
@@ -606,12 +607,12 @@ h2 em {
   content: "";
   display: block;
   position: absolute;
-  bottom: 0;
+  bottom: -1.6rem;
   left: 50%;
-  width: 3.15rem;
+  width: 4.725rem;
   aspect-ratio: 1245 / 1080;
   transform: translateX(-50%);
-  background-color: var(--terracotta);
+  background-color: var(--services-background);
   -webkit-mask: url("images/zielenwijs-logo.svg") center / contain no-repeat;
   mask: url("images/zielenwijs-logo.svg") center / contain no-repeat;
 }
