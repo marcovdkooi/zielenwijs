@@ -3,70 +3,139 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eee8e0">
     <title>Praktijk Zielenwijs</title>
-    <style>
-      :root {
-        color-scheme: light dark;
-        font-family: system-ui, sans-serif;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        display: flex;
-        min-height: 100vh;
-        min-height: 100svh;
-        margin: 0;
-        flex-direction: column;
-        background: #f2ece4;
-        color: CanvasText;
-      }
-
-      main {
-        display: grid;
-        width: 100%;
-        flex: 1;
-        place-items: center;
-      }
-
-      svg {
-        display: block;
-        width: min(42vw, 24rem);
-        height: auto;
-      }
-
-      footer {
-        padding: 1rem 2rem;
-        color: color-mix(in srgb, CanvasText 50%, transparent);
-        text-align: center;
-      }
-
-      footer p {
-        margin: 0;
-      }
-
-      @media (prefers-color-scheme: dark) {
-        body {
-          background: Canvas;
-        }
-      }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
   </head>
-  <body class="logo-page">
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#home"><span class="wordmark-logo" aria-hidden="true"></span>Zielenwijs</a>
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Hoofdnavigatie">
+        <a href="#over">Over mij</a>
+        <a href="#diensten">Diensten</a>
+        <a href="#ervaringen">Ervaringen</a>
+      </nav>
+      <a class="header-cta" href="#contact">Neem contact op</a>
+      <button class="menu-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="primary-navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
     <main>
-      <svg role="img" aria-labelledby="logo-title" viewBox="0 0 1245 1080" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#c66b4e" stroke-linecap="round" stroke-linejoin="round">
-        <title id="logo-title">Logo van Zielenwijs</title>
-        <path stroke-width="33.744919" d="M 634.30896 23.625 C 549.48407 26.322266 423.731903 211.632751 634.30896 344.25 C 847.084106 478.251648 1023.551819 853.23938 634.30896 1019.25 C 237.185043 1188.621948 -31.822203 798.272156 26.991869 648 C 99.506989 462.720032 493.122223 1018.051025 637.682922 1015.875 C 809.424988 1013.289856 1148.166016 451.462402 1207.88623 624.375 C 1276.492676 823.016846 986.846191 1151.721558 637.682922 1019.25 C 440.23114 944.33728 212.685776 609.085632 634.30896 340.875 C 830.846375 215.850037 722.340576 20.825928 634.30896 23.625 Z"/>
-        <path stroke-width="26.995935" d="M 729.573547 900.918701 C 721.467834 915.995056 709.961182 930.671509 695.053772 944.94812 C 680.154846 959.22583 662.510376 972.868896 642.120422 985.877502 C 640.869141 986.676331 639.551208 987.365906 638.181458 987.938538 C 635.750366 989.187195 632.867554 989.187195 630.436401 987.938538 C 629.066711 987.365906 627.748718 986.676331 626.497498 985.877502 C 606.110229 972.867859 588.465027 959.22467 573.562561 944.94812 C 558.65979 930.671509 547.152832 915.995056 539.041626 900.918701 C 530.9328 885.843018 526.877014 870.131836 526.877014 854.740601 C 526.877014 841.980347 529.546936 831.145386 534.88446 821.282776 C 539.894836 811.769958 547.358398 803.771606 556.500916 798.117432 C 565.611877 792.49884 576.136841 789.598145 586.838806 789.756226 C 597.436707 789.756226 607.059448 792.459717 615.063049 797.887512 C 623.107056 803.209473 629.717041 810.431519 634.30896 818.915833 C 638.900879 810.431519 645.510864 803.209473 653.554871 797.887512 C 661.558411 792.459717 671.185425 789.756226 681.779053 789.756226 C 692.481445 789.597412 703.006775 792.498291 712.118103 798.117432 C 721.259521 803.770874 728.721924 811.769592 733.729248 821.282776 C 739.067505 831.145386 741.740845 841.980347 741.740845 854.740601 C 741.740845 870.131836 737.685059 885.843018 729.573547 900.918701 Z"/>
-      </svg>
+      <section id="home" aria-labelledby="hero-title">
+        <img src="images/cover.jpg" alt="Een rustig moment in de natuur">
+        <div>
+          <p class="eyebrow">Welkom bij</p>
+          <h1 id="hero-title"> Praktijk Zielenwijs</h1>
+          <p>Voor moeder en kind</p>
+          <a href="#diensten">Ontdek de mogelijkheden</a>
+        </div>
+      </section>
+
+      <section id="welkom" aria-labelledby="welcome-title">
+        <h2 id="welcome-title">Zielsafstemming met aandacht en liefde geschreven</h2>
+        <p>Ben je benieuwd of je een kindje kunt verwelkomen en wat hij of zij zelf te vertellen heeft?</p>
+        <p>Ben je zwanger en verlang je naar een dieper contact met je kindje?</p>
+        <p>Of zijn er bepaalde vragen die je hebt voor of over je kind?</p>
+        <p class="welcome-description">Ik stem af op de ziel van je (toekomstige) kindje en ga aan de hand van jouw vragen met hem of haar in gesprek. Ik schrijf de inzichten voor je uit, inclusief praktische tips of handvatten, zodat je alles op je eigen tempo kunt lezen en er later nog eens op kunt terugkomen.</p>
+      </section>
+
+      <section id="over" aria-label="Over mij">
+        <figure>
+          <img src="images/portrait.png" alt="Marèl van Praktijk Zielenwijs">
+          <figcaption>Marèl · Praktijk Zielenwijs</figcaption>
+        </figure>
+        <div>
+          <p>Bij Praktijk Zielenwijs krijgt de zielswijsheid van kinderen de ruimte om te spreken. De praktijk is ontstaan uit mijn liefde als moeder van drie kinderen. Dankzij mijn ervaring in het bedrijfsleven en op HR-vakgebied kun je erop vertrouwen dat je heldere en praktische adviezen ontvangt.
+          </p><p>
+            Met warmte, nieuwsgierigheid en respect voor de band tussen jou en je kind help ik jullie graag verder. Ik geef verheldering bij een vraag of onderwerp dat jullie bezighoudt.
+          </p>
+          <a href="#contact">Leer mij kennen</a>
+        </div>
+      </section>
+
+      <section class="services" id="diensten" aria-labelledby="services-title">
+        <div class="services-heading">
+          <p class="eyebrow">Samen kijken wat past</p>
+          <h2 id="services-title">Mijn diensten</h2>
+          <p>Je kunt hier terecht met vragen over:</p>
+        </div>
+        <div class="services-grid">
+          <article>
+            <h3>Kinderwens</h3>
+            <p>Voor vragen rondom je kinderwens</p>
+            <details>
+              <summary>Meer informatie</summary>
+              <p>Ik schrijf de inzichten en praktische tips of handvatten voor je uit. Je ontvangt deze binnen twee weken in je mail.</p>
+            </details>
+            <p>€ 75</p>
+          </article>
+          <article>
+            <h3>Ontmoeting</h3>
+            <p>Voor contact met de baby tijdens de zwangerschap</p>
+            <details>
+              <summary>Meer informatie</summary>
+              <p>Ik schrijf de inzichten en praktische tips of handvatten voor je uit. Je ontvangt deze binnen twee weken in je mail.</p>
+            </details>
+            <p>€ 75</p>
+          </article>
+          <article>
+            <h3>Verbinding</h3>
+            <p>Voor vragen die je hebt voor of over je kind (tot 12 jaar).</p>
+            <details>
+              <summary>Meer informatie</summary>
+              <p>Ik schrijf de inzichten en praktische tips of handvatten voor je uit. Je ontvangt deze binnen twee weken in je mail.</p>
+            </details>
+            <p>€ 75</p>
+          </article>
+          <article>
+            <h3>Verdieping</h3>
+            <p>Voor vragen ter aanvulling naar aanleiding van een eerder consult of wanneer er op een later moment een verdiepende vraag ontstaat.</p>
+            <details>
+              <summary>Meer informatie</summary>
+              <p>Ik schrijf de inzichten en praktische tips of handvatten voor je uit. Je ontvangt deze binnen twee weken in je mail.</p>
+            </details>
+            <p>Prijs op aanvraag</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="ervaringen" aria-labelledby="ervaringen-title">
+        <div role="group" aria-roledescription="carrousel" aria-label="Quotes van Praktijk Zielenwijs">
+          <h2 id="ervaringen-title">Ervaringen</h2>
+          <button type="button" data-quote-prev aria-label="Vorige quote">&lt;</button>
+          <div aria-live="polite" aria-hidden="false">
+            <blockquote>“Ik ben heel erg blij met de hulp van Marèl, ik heb door haar sessie goede handvaten gekregen voor mijn zoontje.”</blockquote>
+            <span>— Eline</span>
+          </div>
+          <button type="button" data-quote-next aria-label="Volgende quote">&gt;</button>
+        </div>
+        <img src="images/cover.jpg">
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <p class="eyebrow">Je bent welkom</p>
+        <h2 id="contact-title">Vragen?</em></h2>
+        <p>Heb je een vraag of wil je eerst bespreken wat het beste bij je past? Neem gerust contact op.</p>
+        <address>
+          <a href="tel:+31616014639">06 16014639</a>
+          <a href="mailto:praktijkzielenwijs@gmail.com">praktijkzielenwijs@gmail.com</a>
+        </address>
+        <aside>
+          <h3>Disclaimer</h3>
+          <p>Mijn werk is aanvullend en vervangt nooit het onderzoek of een behandeling van een medisch specialist.</p>
+        </aside>
+      </section>
+      <p class="kvk-number">KvK-nummer: 42263296</p>
     </main>
-    <footer>
-      <p>© <span id="current-year"></span> Zielenwijs</p>
+    <footer class="site-footer">
+      <a class="footer-mark" href="#home">Zielenwijs</a>
+      <p>Voor moeder en kind.</p>
+      <span>© <span id="current-year"></span> Praktijk Zielenwijs</span>
     </footer>
-    <script>
-      document.querySelector('#current-year').textContent = new Date().getFullYear();
-    </script>
+    <script src="script.js" defer></script>
   </body>
 </html>
