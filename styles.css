@@ -346,15 +346,6 @@ h2 em {
   color: #fffaf5;
 }
 
-.services-grid article > span:first-child {
-  color: #a77a67;
-  font: 1.1rem var(--serif);
-}
-
-.services-grid article.featured > span:first-child {
-  color: #f0d7cb;
-}
-
 .services-grid article h3 {
   margin: 1.7rem 0 .6rem;
   font-size: 2.3rem;
@@ -376,12 +367,6 @@ h2 em {
   margin-top: auto;
   margin-bottom: 0;
   font: 500 1.7rem var(--serif);
-}
-
-.services-grid article > p:last-of-type span {
-  margin-left: .35rem;
-  font: .84rem "DM Sans", sans-serif;
-  letter-spacing: .04em;
 }
 
 .services-grid details {
@@ -643,10 +628,6 @@ h2 em {
   color: #66544c;
   text-align: center;
   font-size: .8rem;
-}
-
-.button-light {
-  background: #a97560;
 }
 
 .site-footer {
